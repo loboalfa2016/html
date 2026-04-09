@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio profesional de Emanuel Sandoval Jimenez - Desarrollador de software">
+    <meta name="keywords" content="portafolio, desarrollador, software, python, mysql, html, css">
+    <meta name="author" content="Emanuel Sandoval Jimenez">
+    <link rel="stylesheet" href="estilos/style.css">
+    <title>Emanuel Sandoval Jimenez - Portafolio</title>
+</head>
+<body>
+    <header>
+        <h1>Emanuel Sandoval Jimenez</h1>
+        <nav>
+            <ul>
+                <li><a href="https://github.com/loboalfa2016" target="_blank" rel="noopener noreferrer">Mi GitHub</a></li>
+                <li><a href="mascota.html">Mi Mascota</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+            <h2 id="sobre-mi-titulo">Sobre Mí</h2>
+            <p>Soy un técnico auxiliar en desarrollo de software que utiliza Python, MySQL, HTML y CSS.</p>
+        </section>
+        
+        <section id="proyectos" aria-labelledby="proyectos-titulo">
+            <h2 id="proyectos-titulo">Proyectos</h2>
+            <ul>
+                <li><a href="https://github.com/loboalfa2016/Mini_tienda" target="_blank" rel="noopener noreferrer">Mini Tienda</a></li>
+                <li><a href="https://github.com/loboalfa2016/gym" target="_blank" rel="noopener noreferrer">Gimnasio</a></li>
+                <li><a href="https://github.com/loboalfa2016/proyect_task_to_do" target="_blank" rel="noopener noreferrer">Lista de Tareas</a></li>
+            </ul>
+        </section>
+        
+        <section id="contacto" aria-labelledby="contacto-titulo">
+            <h2 id="contacto-titulo">Contacto</h2>
+            <form id="contacto-form" aria-label="Formulario de contacto">
+                <fieldset>
+                    <legend>Envíame un mensaje</legend>
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Tu mensaje..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+            <div id="mensaje-exito" style="display: none; text-align: center; margin-top: 1em; padding: 1em; background-color: #d4edda; color: #155724; border-radius: 5px;">
+                ¡Mensaje enviado correctamente! Me pondré en contacto contigo pronto.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Emanuel Sandoval Jimenez. Todos los derechos reservados.</p>
+        
+    </footer>
+    
+    <script>
+        document.getElementById('contacto-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            if (nombre && email && mensaje) {
+                document.getElementById('mensaje-exito').style.display = 'block';
+                this.reset();
+                
+                setTimeout(() => {
+                    document.getElementById('mensaje-exito').style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
